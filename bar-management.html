@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coolbest Bar Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-orange-100 min-h-screen">
+    <div class="container mx-auto px-4 py-6">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-amber-800 to-orange-700 text-white rounded-lg shadow-lg p-6 mb-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold">🍺 Coolbest Bar</h1>
+                    <p class="text-amber-100">Management Dashboard</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm text-amber-200">Today's Date</p>
+                    <p class="text-lg font-semibold" id="currentDate"></p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bg-white rounded-lg shadow-md p-4 mb-6">
+            <div class="flex flex-wrap gap-2">
+                <button onclick="showSection('dashboard')" class="nav-btn bg-amber-600 text-white px-4 py-2 rounded-lg hover:bg-amber-700 transition-colors">Dashboard</button>
+                <button onclick="showSection('sales')" class="nav-btn bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Sales</button>
+                <button onclick="showSection('employees')" class="nav-btn bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">Employees</button>
+                <button onclick="showSection('rooms')" class="nav-btn bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Rooms</button>
+                <button onclick="showSection('inventory')" class="nav-btn bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">Inventory</button>
+            </div>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center">
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <span class="text-2xl">💰</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-600">Today's Sales</p>
+                            <p class="text-2xl font-bold text-green-600" id="todaySales">KSh 0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center">
+                        <div class="bg-blue-100 p-3 rounded-full">
+                            <span class="text-2xl">👥</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-600">Active Staff</p>
+                            <p class="text-2xl font-bold text-blue-600" id="activeStaff">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center">
+                        <div class="bg-purple-100 p-3 rounded-full">
+                            <span class="text-2xl">🏠</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-600">Occupied Rooms</p>
+                            <p class="text-2xl font-bold text-purple-600" id="occupiedRooms">0/0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center">
+                        <div class="bg-red-100 p-3 rounded-full">
+                            <span class="text-2xl">🍺</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-600">Low Stock Items</p>
+                            <p class="text-2xl font-bold text-red-600" id="lowStock">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Section -->
+        <div id="sales" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-2xl font-bold mb-4">💳 New Sale</h2>
+                <form id="saleForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Drink</label>
+                        <select id="drinkSelect" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            <option value="">Select a drink</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Quantity</label>
+                        <input type="number" id="quantity" min="1" value="1" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Staff Member</label>
+                        <select id="staffSelect" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            <option value="">Select staff</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-3">
+                        <button type="submit" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors">Record Sale</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold mb-4">📊 Recent Sales</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-3">Time</th>
+                                <th class="text-left p-3">Drink</th>
+                                <th class="text-left p-3">Quantity</th>
+                                <th class="text-left p-3">Amount</th>
+                                <th class="text-left p-3">Staff</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employees Section -->
+        <div id="employees" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-2xl font-bold mb-4">👥 Add New Employee</h2>
+                <form id="employeeForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                        <input type="text" id="employeeName" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Position</label>
+                        <select id="employeePosition" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                            <option value="">Select position</option>
+                            <option value="Bartender">Bartender</option>
+                            <option value="Server">Server</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Security">Security</option>
+                            <option value="Cleaner">Cleaner</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                        <input type="tel" id="employeePhone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                        <select id="employeeStatus" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">Add Employee</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold mb-4">📋 Employee List</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-3">Name</th>
+                                <th class="text-left p-3">Position</th>
+                                <th class="text-left p-3">Phone</th>
+                                <th class="text-left p-3">Status</th>
+                                <th class="text-left p-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rooms Section -->
+        <div id="rooms" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-2xl font-bold mb-4">🏠 Add New Room</h2>
+                <form id="roomForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Room Number</label>
+                        <input type="text" id="roomNumber" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Type</label>
+                        <select id="roomType" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                            <option value="">Select type</option>
+                            <option value="VIP Lounge">VIP Lounge</option>
+                            <option value="Private Booth">Private Booth</option>
+                            <option value="Meeting Room">Meeting Room</option>
+                            <option value="Party Room">Party Room</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Rate per Hour (KSh)</label>
+                        <input type="number" id="roomRate" min="0" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                    </div>
+                    <div class="md:col-span-3">
+                        <button type="submit" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-colors">Add Room</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold mb-4">🏠 Room Management</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="roomsGrid">
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Section -->
+        <div id="inventory" class="section hidden">
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-2xl font-bold mb-4">🍺 Add New Drink</h2>
+                <form id="inventoryForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Drink Name</label>
+                        <input type="text" id="drinkName" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Price (KSh)</label>
+                        <input type="number" id="drinkPrice" min="0" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Stock Quantity</label>
+                        <input type="number" id="drinkStock" min="0" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent" required>
+                    </div>
+                    <div class="md:col-span-3">
+                        <button type="submit" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-colors">Add Drink</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold mb-4">📦 Current Inventory</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left p-3">Drink</th>
+                                <th class="text-left p-3">Price (KSh)</th>
+                                <th class="text-left p-3">Stock</th>
+                                <th class="text-left p-3">Status</th>
+                                <th class="text-left p-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let employees = [];
+        let rooms = [];
+        let inventory = [];
+        let sales = [];
+
+        // Initialize with Kenyan alcoholic drinks
+        const kenyanDrinks = [
+            { name: 'Tusker Lager', price: 250, stock: 50 },
+            { name: 'White Cap Lager', price: 230, stock: 40 },
+            { name: 'Pilsner Lager', price: 240, stock: 35 },
+            { name: 'Guinness Stout', price: 300, stock: 25 },
+            { name: 'Balozi Beer', price: 200, stock: 30 },
+            { name: 'Senator Keg', price: 150, stock: 60 },
+            { name: 'Chrome Gin', price: 400, stock: 20 },
+            { name: 'Kenya Cane', price: 350, stock: 25 },
+            { name: 'Kibao Brandy', price: 450, stock: 15 },
+            { name: 'Muratina (Traditional)', price: 180, stock: 20 }
+        ];
+
+        // Initialize data
+        function initializeData() {
+            // Add Kenyan drinks to inventory
+            kenyanDrinks.forEach(drink => {
+                inventory.push({
+                    id: Date.now() + Math.random(),
+                    name: drink.name,
+                    price: drink.price,
+                    stock: drink.stock
+                });
+            });
+
+            // Add sample employees
+            const sampleEmployees = [
+                { name: 'John Kamau', position: 'Manager', phone: '0712345678', status: 'Active' },
+                { name: 'Mary Wanjiku', position: 'Bartender', phone: '0723456789', status: 'Active' },
+                { name: 'Peter Otieno', position: 'Server', phone: '0734567890', status: 'Active' }
+            ];
+
+            sampleEmployees.forEach(emp => {
+                employees.push({
+                    id: Date.now() + Math.random(),
+                    ...emp
+                });
+            });
+
+            // Add sample rooms
+            const sampleRooms = [
+                { number: 'VIP-001', type: 'VIP Lounge', rate: 2000, status: 'Available' },
+                { number: 'BOOTH-001', type: 'Private Booth', rate: 1500, status: 'Available' },
+                { number: 'PARTY-001', type: 'Party Room', rate: 3000, status: 'Available' }
+            ];
+
+            sampleRooms.forEach(room => {
+                rooms.push({
+                    id: Date.now() + Math.random(),
+                    ...room
+                });
+            });
+
+            updateDashboard();
+            renderAll();
+        }
+
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
+
+        // Navigation
+        function showSection(sectionName) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionName).classList.remove('hidden');
+            document.getElementById(sectionName).classList.add('fade-in');
+        }
+
+        // Sales functionality
+        document.getElementById('saleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const drinkId = document.getElementById('drinkSelect').value;
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const staffId = document.getElementById('staffSelect').value;
+            
+            if (!drinkId || !staffId) {
+                alert('Please select both drink and staff member');
+                return;
+            }
+
+            const drink = inventory.find(d => d.id == drinkId);
+            const staff = employees.find(e => e.id == staffId);
+            
+            if (drink.stock < quantity) {
+                alert('Insufficient stock!');
+                return;
+            }
+
+            // Update stock
+            drink.stock -= quantity;
+            
+            // Record sale
+            const sale = {
+                id: Date.now(),
+                time: new Date().toLocaleTimeString(),
+                drink: drink.name,
+                quantity: quantity,
+                amount: drink.price * quantity,
+                staff: staff.name
+            };
+            
+            sales.unshift(sale);
+            
+            // Reset form
+            this.reset();
+            document.getElementById('quantity').value = 1;
+            
+            updateDashboard();
+            renderSales();
+            renderInventory();
+            
+            alert('Sale recorded successfully!');
+        });
+
+        // Employee functionality
+        document.getElementById('employeeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const employee = {
+                id: Date.now(),
+                name: document.getElementById('employeeName').value,
+                position: document.getElementById('employeePosition').value,
+                phone: document.getElementById('employeePhone').value,
+                status: document.getElementById('employeeStatus').value
+            };
+            
+            employees.push(employee);
+            this.reset();
+            renderEmployees();
+            updateDashboard();
+            
+            alert('Employee added successfully!');
+        });
+
+        // Room functionality
+        document.getElementById('roomForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const room = {
+                id: Date.now(),
+                number: document.getElementById('roomNumber').value,
+                type: document.getElementById('roomType').value,
+                rate: parseInt(document.getElementById('roomRate').value),
+                status: 'Available'
+            };
+            
+            rooms.push(room);
+            this.reset();
+            renderRooms();
+            updateDashboard();
+            
+            alert('Room added successfully!');
+        });
+
+        // Inventory functionality
+        document.getElementById('inventoryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const drink = {
+                id: Date.now(),
+                name: document.getElementById('drinkName').value,
+                price: parseInt(document.getElementById('drinkPrice').value),
+                stock: parseInt(document.getElementById('drinkStock').value)
+            };
+            
+            inventory.push(drink);
+            this.reset();
+            renderInventory();
+            updateDashboard();
+            
+            alert('Drink added successfully!');
+        });
+
+        // Render functions
+        function renderSales() {
+            const tbody = document.getElementById('salesTable');
+            tbody.innerHTML = sales.slice(0, 10).map(sale => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="p-3">${sale.time}</td>
+                    <td class="p-3">${sale.drink}</td>
+                    <td class="p-3">${sale.quantity}</td>
+                    <td class="p-3">KSh ${sale.amount}</td>
+                    <td class="p-3">${sale.staff}</td>
+                </tr>
+            `).join('');
+
+            // Update drink select
+            const drinkSelect = document.getElementById('drinkSelect');
+            drinkSelect.innerHTML = '<option value="">Select a drink</option>' + 
+                inventory.filter(drink => drink.stock > 0).map(drink => 
+                    `<option value="${drink.id}">${drink.name} - KSh ${drink.price} (Stock: ${drink.stock})</option>`
+                ).join('');
+
+            // Update staff select
+            const staffSelect = document.getElementById('staffSelect');
+            staffSelect.innerHTML = '<option value="">Select staff</option>' + 
+                employees.filter(emp => emp.status === 'Active').map(emp => 
+                    `<option value="${emp.id}">${emp.name} (${emp.position})</option>`
+                ).join('');
+        }
+
+        function renderEmployees() {
+            const tbody = document.getElementById('employeeTable');
+            tbody.innerHTML = employees.map(emp => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="p-3">${emp.name}</td>
+                    <td class="p-3">${emp.position}</td>
+                    <td class="p-3">${emp.phone}</td>
+                    <td class="p-3">
+                        <span class="px-2 py-1 rounded-full text-xs ${emp.status === 'Active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                            ${emp.status}
+                        </span>
+                    </td>
+                    <td class="p-3">
+                        <button onclick="editEmployee('${emp.id}')" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700 mr-2">✏️ Edit Name</button>
+                        <button onclick="toggleEmployeeStatus(${emp.id})" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+                            ${emp.status === 'Active' ? 'Deactivate' : 'Activate'}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderRooms() {
+            const grid = document.getElementById('roomsGrid');
+            grid.innerHTML = rooms.map(room => `
+                <div class="bg-gray-50 rounded-lg p-4 border">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold">${room.number}</h4>
+                        <span class="px-2 py-1 rounded-full text-xs ${room.status === 'Available' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                            ${room.status}
+                        </span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">${room.type}</p>
+                    <p class="font-semibold text-amber-600 mb-3">KSh ${room.rate}/hour</p>
+                    <div class="flex gap-2">
+                        <button onclick="editRoom('${room.id}')" class="flex-1 py-2 px-3 rounded-lg text-sm bg-green-600 text-white hover:bg-green-700 transition-colors">✏️ Edit Room</button>
+                        <button onclick="toggleRoomStatus(${room.id})" class="flex-1 py-2 px-3 rounded-lg text-sm ${room.status === 'Available' ? 'bg-red-600 text-white hover:bg-red-700' : 'bg-green-600 text-white hover:bg-green-700'} transition-colors">
+                            ${room.status === 'Available' ? 'Book' : 'Check Out'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderInventory() {
+            const tbody = document.getElementById('inventoryTable');
+            tbody.innerHTML = inventory.map(drink => `
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="p-3">${drink.name}</td>
+                    <td class="p-3">KSh ${drink.price}</td>
+                    <td class="p-3">${drink.stock}</td>
+                    <td class="p-3">
+                        <span class="px-2 py-1 rounded-full text-xs ${drink.stock > 10 ? 'bg-green-100 text-green-800' : drink.stock > 0 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}">
+                            ${drink.stock > 10 ? 'In Stock' : drink.stock > 0 ? 'Low Stock' : 'Out of Stock'}
+                        </span>
+                    </td>
+                    <td class="p-3">
+                        <button onclick="editDrink('${drink.id}')" class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700 mr-2">✏️ Edit Name</button>
+                        <button onclick="restockDrink(${drink.id})" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">Restock</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAll() {
+            renderSales();
+            renderEmployees();
+            renderRooms();
+            renderInventory();
+        }
+
+        // Toggle functions
+        function toggleEmployeeStatus(id) {
+            const employee = employees.find(emp => emp.id === id);
+            employee.status = employee.status === 'Active' ? 'Inactive' : 'Active';
+            renderEmployees();
+            updateDashboard();
+        }
+
+        function toggleRoomStatus(id) {
+            const room = rooms.find(r => r.id === id);
+            room.status = room.status === 'Available' ? 'Occupied' : 'Available';
+            renderRooms();
+            updateDashboard();
+        }
+
+        function restockDrink(id) {
+            const quantity = prompt('Enter restock quantity:');
+            if (quantity && !isNaN(quantity)) {
+                const drink = inventory.find(d => d.id === id);
+                drink.stock += parseInt(quantity);
+                renderInventory();
+                updateDashboard();
+                alert('Stock updated successfully!');
+            }
+        }
+
+        // Edit functions
+        function editEmployee(id) {
+            const employee = employees.find(emp => emp.id == id);
+            const newName = prompt('Enter new name:', employee.name);
+            if (newName && newName.trim()) {
+                employee.name = newName.trim();
+                renderEmployees();
+                renderSales(); // Update staff select dropdown
+                alert('Employee name updated successfully!');
+            }
+        }
+
+        function editRoom(id) {
+            const room = rooms.find(r => r.id == id);
+            const newNumber = prompt('Enter new room number:', room.number);
+            if (newNumber && newNumber.trim()) {
+                room.number = newNumber.trim();
+                renderRooms();
+                alert('Room number updated successfully!');
+            }
+        }
+
+        function editDrink(id) {
+            const drink = inventory.find(d => d.id == id);
+            const newName = prompt('Enter new drink name:', drink.name);
+            if (newName && newName.trim()) {
+                drink.name = newName.trim();
+                renderInventory();
+                renderSales(); // Update drink select dropdown
+                alert('Drink name updated successfully!');
+            }
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            const todaySales = sales.reduce((sum, sale) => sum + sale.amount, 0);
+            const activeStaff = employees.filter(emp => emp.status === 'Active').length;
+            const occupiedRooms = rooms.filter(room => room.status === 'Occupied').length;
+            const lowStockItems = inventory.filter(drink => drink.stock <= 10).length;
+
+            document.getElementById('todaySales').textContent = `KSh ${todaySales.toLocaleString()}`;
+            document.getElementById('activeStaff').textContent = activeStaff;
+            document.getElementById('occupiedRooms').textContent = `${occupiedRooms}/${rooms.length}`;
+            document.getElementById('lowStock').textContent = lowStockItems;
+        }
+
+        // Initialize the application
+        initializeData();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'988d8838a13fa258',t:'MTc1OTUwNTk2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
